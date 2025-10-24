@@ -1,0 +1,161 @@
+.duck-comment__avatar{
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px;
+  max-height: 40px;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 40px;
+  align-self: start;        
+  justify-self: start;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid #dcefe8;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.duck-comment__avatar img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         
+}
+.duck-comment{
+  position: relative;        
+}
+.duck-comment__head{
+  display: grid;
+  grid-template-columns: auto 1fr; 
+  gap: 10px;
+  align-items: start;              
+  padding-right: 160px;            
+}
+.duck-comment__mod{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.duck-btn--xs{
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+.duck-comment {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e5f2eb;
+  border-radius: var(--radius-xl, 16px);
+  background: linear-gradient(180deg, var(--surface, #f3fbf7), #fff);
+  box-shadow: var(--shadow-soft, 0 1px 0 rgba(0,0,0,.02));
+}
+
+.duck-comment.is-muted { opacity: .9; filter: saturate(.9); }
+
+.duck-comment__ripples {
+  pointer-events: none;
+  position: absolute;
+  inset: -6px -8px auto auto;
+  height: 38px; width: 38px;
+  background:
+    radial-gradient(25px 16px at 70% 70%, rgba(22,163,74,.08), transparent 60%),
+    radial-gradient(22px 14px at 20% 40%, rgba(16,185,129,.08), transparent 60%);
+  filter: blur(.2px);
+  border-radius: 50%;
+}
+
+.duck-comment__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.duck-comment__avatar span { color: #0f5132; }
+
+.duck-comment__who { display: grid; gap: 2px; min-width: 0; }
+.duck-comment__row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+.duck-comment__login {
+  color: var(--ink, #0f3b2f);
+  cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.duck-comment__login:focus { outline: 2px solid #b8ead3; outline-offset: 2px; border-radius: 6px; }
+
+.duck-comment__replyTag { font-size: 12px; color: #475569; }
+.duck-comment__replyTag a { color: #2563eb; text-decoration: underline; }
+
+.duck-comment__meta { font-size: 12px; color: var(--muted, #64748b); }
+
+.duck-egg {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #d7efe5;
+  background: #f6fffa;
+  color: #065f46;
+}
+.duck-egg--inactive { background:#fff5f5; color:#9b1c1c; border-color:#f4d5d5; }
+
+.duck-comment__mod { display: inline-flex; gap: 8px; }
+.duck-btn--xs { height: 28px; padding: 0 10px; font-size: 12px; }
+
+.duck-comment__body { position: relative; display: grid; gap: 8px; }
+.duck-comment__content { margin: 0; color:#1f3f35; line-height:1.45; word-break: break-word; }
+
+.duck-quackBubble {
+  align-self: start;
+  width: max-content; max-width: 60%;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #e7f8ef;
+  border: 1px solid #cfeee1;
+  color: #0f5132;
+}
+
+.duck-comment__actions {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.duck-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #dcefe8; border-radius: 999px;
+  background: #fff; cursor: pointer; font-size: 13px;
+}
+.duck-chip__num { font-weight: 700; }
+
+.duck-reply { display: grid; gap: 8px; }
+.duck-reply__textarea {
+  width: 100%; min-height: 82px; resize: vertical;
+  border: 1px solid #e5f2eb; border-radius: 12px;
+  padding: 8px 10px; outline: none;
+  background: #fff;
+}
+.duck-reply__textarea:focus { box-shadow: 0 0 0 3px rgba(16,185,129,.15); }
+.duck-reply__actions { display:flex; gap:8px; justify-content:flex-end; }
+
+.duck-comment__children {
+  margin-left: 12px;
+  padding-left: 14px;
+  border-left: 2px solid #e5e7eb;
+  display: grid;
+  gap: 8px;
+}
+
+:target.duck-comment {
+  outline: 2px solid rgba(59,130,246,.45);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .duck-comment { padding: 10px; border-radius: var(--radius-xl, 14px); }
+  .duck-comment__head { grid-template-columns: auto 1fr; gap: 8px; }
+  .duck-comment__mod { grid-column: 1 / -1; justify-content: flex-end; }
+  .duck-comment__content { font-size: 14px; }
+  .duck-quackBubble { max-width: 80%; }
+}

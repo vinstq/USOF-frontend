@@ -1,0 +1,63 @@
+.duck-container--auth{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap:24px;
+  align-items:stretch;
+}
+
+.banner{
+  background: linear-gradient(180deg, #ffffff 0%, var(--surface) 100%);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+  overflow:hidden;
+  position:relative;
+}
+.banner__inner{ padding:32px 40px; }
+.banner__title{ font-size:28px; font-weight:700; margin:0 0 6px; letter-spacing:.2px; }
+.banner__subtitle{ color:var(--muted); margin:0 0 18px; font-size:15px; }
+.banner__mascot{ display:grid; place-items:center; padding:8px 0 12px; }
+.banner__img{ width:min(320px, 60%); height:auto; object-fit:contain; }
+
+.banner::after{
+  content:""; position:absolute; inset:auto -120px -120px auto; width:360px; height:360px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, var(--brand-200), var(--brand-100));
+  filter: blur(10px); opacity:.35;
+}
+
+.duck-auth-wrap{ display:flex; align-items:center; justify-content:center; }
+
+.duck-ripples{
+  position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:
+    radial-gradient(600px 600px at 110% -10%, #c8f1e1 10%, transparent 60%),
+    radial-gradient(400px 400px at -20% 110%, #d6f6ea 5%, transparent 55%);
+}
+
+.duck-lilypad{ position:fixed; border-radius:50%; filter:blur(1.2px); opacity:.85; z-index:-1; }
+.duck-lilypad--bl{ left:18px; bottom:18px; }
+.duck-lilypad--tr{ right:28px; top:28px; }
+
+.duck-btn--wide{ width:100%; height:52px; border-radius:18px; }
+.duck-btn--cta{
+  background: linear-gradient(180deg, #FFD98A 0%, #F3B552 100%);
+  color:#3f3a2a;
+  box-shadow: 0 10px 22px rgba(243, 181, 82, .35);
+}
+.duck-btn--cta:hover{ filter:brightness(1.02); }
+.duck-btn--cta:active{ transform: translateY(1px); }
+
+@media (max-width: 980px){
+  .duck-container--auth{ grid-template-columns: 1fr; }
+  .banner__img{ width:min(280px, 55%); }
+}
+@media (max-width: 720px){ 
+  .duck-container{ padding:20px; }
+  .duck-card{ border-radius: var(--radius-xl); padding:20px; }
+  .banner{ border-radius: var(--radius-xl); }
+  .banner__inner{ padding:24px; }
+  .banner__img{ width:min(240px, 70%); }
+}
+@media (min-width: 1280px){
+  .duck-container{ padding:40px; }
+  .banner__img{ width:360px; }
+}

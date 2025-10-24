@@ -1,0 +1,16 @@
+export const routes = [
+  { path: '/',            key: 'home' },
+  { path: '/login',       key: 'login' },
+  { path: '/register',    key: 'register' },
+  { path: '/profile',     key: 'profile',  private: true },
+  { path: '/settings',    key: 'settings', private: true },
+  { path: '/posts/:id',   key: 'post' },
+  { path: '/forgot',      key: 'forgot' },
+  { path: '/admin/users',    key: 'adminUsers', private: true, adminOnly: true },
+  { path: '/reset-password', key: 'reset' },
+  { path: '/reset/:tok',  key: 'reset' },
+  { path: '/confirm-email',            key: 'confirmEmail' },         
+  { path: '/confirm-email/token=:token', key: 'confirmEmail' },  
+  { path: '/categories',           key: 'categories' },
+  { path: '/categories/:category', key: 'categories' }, 
+];

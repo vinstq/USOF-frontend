@@ -1,0 +1,89 @@
+.post-card{
+  display: grid;
+  grid-template-columns: auto 1fr auto; 
+  gap: 12px;
+  align-items: start;
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  border: 1px solid #e8f4ef;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.post-card:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--brand-200);
+}
+.post-card:focus-visible{
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 45%, transparent);
+  border-color: var(--ring);
+}
+
+.post-avatar{
+  width: 44px; height: 44px; border-radius: 50%;
+  object-fit: cover;
+  background: #eaf6f2; border:1px solid #dcefe8;
+  display: block;
+}
+.post-avatar--fallback{
+  display: grid; place-items: center;
+  font-weight: 700; color: var(--ink);
+}
+
+.post-main{ display:grid; gap:6px; min-width: 0; }
+.post-title{
+  margin:0;
+  font-size:16px; font-weight:700; color:var(--ink);
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+.post-meta{
+  display:flex; flex-wrap:wrap; gap:10px;
+  font-size:13px; color:var(--muted);
+}
+.post-author{ font-weight:700; color: var(--ink); cursor:pointer; }
+.post-author:hover{ text-decoration: underline; }
+
+.post-desc{
+  margin: 4px 0 6px; color: #3a4f49; line-height: 1.45;
+}
+
+.post-badges{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1px solid var(--brand-100);
+  background: var(--brand-50);
+  color:#0a3d31;
+  border-radius:12px; padding:6px 8px; font-size:12px;
+}
+.post-status{
+  align-self: start;
+  font-size:12px;
+  padding: 4px 8px;
+  border:1px solid #ddd;
+  border-radius: 10px;
+  white-space: nowrap;
+  color:#6b5800;
+  background:#fff5cc;
+}
+.post-status--active{
+  border-color: #bce7d9;
+  background: #eafaf4;
+  color: #0a6a54;
+}
+.post-status--inactive{
+  border-color: #f1c0c0;
+  background: #fff0f0;
+  color: #a00;
+}
+
+@media (max-width: 980px){
+  .post-card{ grid-template-columns: auto 1fr; }
+  .post-status{ grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+}
+@media (max-width: 720px){
+  .post-card{ padding: 12px; border-radius: var(--radius-xl); }
+  .post-title{ font-size:15px; }
+}

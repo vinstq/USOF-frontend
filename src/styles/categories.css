@@ -1,0 +1,133 @@
+.duck-cats {
+  display: grid;
+  gap: 16px;
+}
+
+.duck-cats__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--surface), #fff);
+  border: 1px solid #e8f4ef;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 16px;
+}
+
+.duck-cats__title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: .2px;
+}
+
+.duck-cats__grid {
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 16px;
+}
+
+.duck-cats__aside {
+  background: var(--surface-2);
+  border: 1px solid #e8f4ef;
+  border-radius: var(--radius-xl);
+  padding: 12px;
+}
+
+.duck-cats__posts {
+  display: grid;
+  gap: 12px;
+}
+
+.duck-cats__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.duck-catItem.is-active .duck-catCard {
+  border-color: #b8ead3;
+  background: #f6fffa;
+}
+
+.duck-catCard {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e5f2eb;
+  border-radius: var(--radius-xl);
+}
+
+.duck-catCard__main {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.duck-catCard__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.duck-page.duck-container > .duck-grid.duck-grid--2 {
+  grid-template-columns: 1fr; 
+}
+
+.duck-grid.duck-grid--2 > :first-child {
+  grid-column: 1 / -1;
+}
+
+.duck-list { width: 100%; }
+.duck-item { width: 100%; }
+
+.duck-catCard,
+.duck-item {
+  padding: 12px;
+}
+.duck-catCard__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted-ink, #4b5563);
+}
+
+.duck-catCard__meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.duck-actions { display: flex; gap: 6px; }
+
+.duck-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #dcefe8;
+  background: #fff;
+  cursor: pointer;
+}
+
+.duck-posts { display: grid; gap: 12px; }
+
+@media (max-width: 900px) {
+  .duck-cats__aside { order: 1; }
+  .duck-cats__posts { order: 2; }
+  .duck-cats__head { border-radius: var(--radius-xl); }
+}
+
+@media (max-width: 600px) {
+  .duck-cats__title { font-size: 20px; }
+  .duck-cats__head { padding: 12px; }
+}

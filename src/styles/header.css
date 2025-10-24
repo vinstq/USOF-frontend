@@ -1,0 +1,158 @@
+.duck-header{
+  display:grid;
+  align-items:center;
+  padding:12px 20px;
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-soft);
+  border-radius: 0;
+  grid-template-columns: auto auto 1fr auto;
+  width: 100%;
+  margin: 0;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.duck-burger{
+  display:none;
+  width:40px; height:40px;
+  border-radius:10px;
+  border:1px solid #dcefe8;
+  background:#fff;
+  align-items:center; justify-content:center;
+  gap:4px; padding:0 6px; cursor:pointer;
+}
+.duck-burger span{ display:block; width:20px; height:2px; background:#0f3b2f; }
+.duck-burger:focus{ outline:2px solid #b8ead3; outline-offset:2px; }
+
+.duck-brandLink{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+.duck-logo{ width:36px; height:36px; object-fit:contain; }
+.duck-brandName{ font-weight:800; font-size:18px; letter-spacing:.2px; color:var(--ink); }
+
+.duck-mainNav{ display:flex; align-items:center; gap:16px; white-space:nowrap; }
+.duck-mainNav__link{ font-weight:700; }
+
+:root{ --search-h: 36px; }
+.duck-search{ display:flex; gap:8px; align-items:center; flex:0 1 50%; max-width:50%; }
+.duck-search__input{ height: var(--search-h); border-radius:14px; }
+.duck-search__btn{ height: var(--search-h); }
+
+.duck-user{ display:flex; gap:12px; align-items:center; justify-content:flex-end; }
+.duck-user__guest{ display:flex; gap:12px; align-items:center; }
+.duck-user__authed{ display:flex; gap:12px; align-items:center; }
+
+.duck-user__profile{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+.duck-avatarWrap{
+  width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center; overflow:hidden;
+  border:1px solid #dcefe8; background:#fff;
+}
+.duck-avatarImg{ width:100%; height:100%; object-fit:cover; display:block; }
+.duck-avatarFallback{ font-size:13px; }
+.duck-user__meta{ display:flex; flex-direction:column; line-height:1.1; }
+.duck-user__nick{ color:var(--ink); font-weight:700; }
+.duck-badge--role{ padding:6px 8px; font-size:11px; }
+
+.duck-drawer__backdrop{
+  position:fixed; inset:0; background:rgba(0,0,0,.35);
+  opacity:0; pointer-events:none; transition:opacity .2s ease;
+  z-index: 1099;
+}
+.duck-drawer__backdrop.is-open{ opacity:1; pointer-events:auto; }
+
+.duck-drawer{
+  position:fixed; top:0; right:0; height:100vh; width:min(82vw, 360px);
+  background:#fff; box-shadow:-20px 0 60px rgba(2,6,23,.2);
+  transform:translateX(100%); transition:transform .25s ease;
+  z-index: 1100; display:flex; flex-direction:column; gap:16px;
+  padding:16px;
+}
+.duck-drawer.is-open{ transform:translateX(0); }
+
+.duck-drawer__head{ display:flex; align-items:center; justify-content:space-between; }
+.duck-drawer__close{
+  width:36px; height:36px; border-radius:10px; border:1px solid #dcefe8; background:#fff; cursor:pointer;
+}
+.duck-drawer__nav{ display:grid; gap:10px; }
+.duck-drawer__nav a{ padding:10px 8px; border-radius:10px; font-weight:700; }
+.duck-drawer__nav a:hover{ background:#f3fbf7; }
+.duck-drawer__search{ display:flex; gap:8px; }
+.duck-drawer__profile{ padding:8px; border:1px solid #e8f4ef; border-radius:12px; }
+
+@media (max-width: 900px){
+  .duck-header{
+    display: flex;             
+    align-items: center;
+    flex-wrap: wrap;          
+    gap: 12px 16px;
+    padding: 12px 16px;
+  }
+
+  .duck-brandLink{
+    order: 0;
+    margin-right: auto;       
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .duck-mainNav{
+    order: 1;
+    display: flex; align-items: center; gap: 16px;
+    margin: 0 auto;            
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+
+  .duck-user{
+    order: 2;
+    margin-left: auto;         
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .duck-search{
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .duck-logo{ width:34px; height:34px; }
+  .duck-brandName{ font-size:17px; }
+  :root{ --search-h: 38px; }
+}
+
+@media (max-width: 768px){
+  .duck-header{
+    display: flex;            
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .duck-brandName{
+    display: none;
+  }
+  .duck-brandLink{
+    gap: 6px;         
+  }
+  .duck-burger{ display:flex; order:0; }
+  .duck-mainNav{ display:none !important; }
+  .duck-search{ display:none !important; }
+
+  .duck-brandLink{
+    order: 1;
+    margin-right: auto;          
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .duck-user{
+    order: 2;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .duck-user__authed,
+  .duck-user__guest{ align-items:center; }
+  .duck-logo{ width:32px; height:32px; }
+  .duck-brandName{ font-size:16px; }
+}

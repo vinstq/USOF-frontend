@@ -1,0 +1,151 @@
+.duck-adminUsers {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.duck-adminUsers__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--surface), #fff);
+  border: 1px solid #e8f4ef;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 16px;
+}
+
+.duck-adminUsers__headActions {
+  display: flex;
+  gap: 8px;
+}
+
+.duck-adminUsers__form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.duck-adminUsers__form .duck-form__actions {
+  grid-column: 1 / -1;
+}
+
+.duck-adminUsers__formNote {
+  grid-column: 1 / -1;
+}
+
+.duck-adminUsers__listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.duck-adminUsers__listMeta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.duck-adminUsers__table {
+  width: 100%;
+  overflow: auto;
+}
+
+.duck-table__head,
+.duck-table__body {
+  display: grid;
+  gap: 6px;
+}
+
+.duck-table__row {
+  display: grid;
+  grid-template-columns: 0.5fr 1.1fr 1.3fr 1.6fr 0.7fr 0.7fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e5f2eb;
+  border-radius: var(--radius-xl);
+}
+
+.duck-table__cell--head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  background: var(--surface-2);
+  border: 1px solid #e8f4ef;
+}
+
+.duck-adminUsers__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.duck-badge--role {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  text-transform: lowercase;
+}
+.duck-badge--role.is-admin {
+  background: #eafff4;
+  border: 1px solid #b8ead3;
+}
+
+.duck-btn--danger {
+  background: #fff5f5;
+  border: 1px solid #ffd4d4;
+  color: #b42318;
+}
+.duck-btn--danger:hover { filter: brightness(0.98); }
+
+.duck-pagination {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.duck-pagination--compact { margin-top: 14px; }
+
+.duck-pagebtn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #dcefe8;
+  background: #fff;
+  cursor: pointer;
+}
+.duck-pagebtn:disabled { opacity: .6; cursor: default; }
+.duck-pageinfo { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .duck-adminUsers__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .duck-table__row {
+    grid-template-columns: 0.5fr 1.1fr 1.2fr 1.4fr 0.7fr 0.7fr 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .duck-adminUsers { padding: 12px; }
+
+  .duck-adminUsers__form {
+    grid-template-columns: 1fr;
+  }
+
+  .duck-table__head { display: none; }
+  .duck-table__row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .duck-adminUsers__actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
