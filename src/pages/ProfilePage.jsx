@@ -1,3 +1,4 @@
+// src/pages/ProfilePage.jsx
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { me } from "../store/auth";
@@ -9,10 +10,17 @@ import { navigate } from "../router";
 import "../styles/global.css";
 import "../styles/profile.css";
 
+const SORTS = [
+  { value: "likes_desc", label: "Most liked" },
+  { value: "likes_asc",  label: "Least liked" },
+  { value: "date_desc",  label: "Newest" },
+  { value: "date_asc",   label: "Oldest" },
+];
+
 export default function ProfilePage() {
   const dispatch = useDispatch();
   const { user, loading: authLoading } = useSelector((s) => s.auth);
-  const { list, loading: postsLoading } = useSelector((s) => s.posts);
+  const { list, loading: postsLoading, sort, limit, page } = useSelector((s) => s.posts);
 
   React.useEffect(() => { dispatch(me()); }, [dispatch]);
 
@@ -22,6 +30,107 @@ export default function ProfilePage() {
       dispatch(fetchPosts());
     }
   }, [dispatch, user?.id]);
+
+  React.useEffect(() => {
+    const selects = Array.from(document.querySelectorAll("select.duck-select--enhanced"));
+    const disposers = selects.map((sel) => {
+      if (sel.dataset.enhanced === "1") return () => {};
+      sel.dataset.enhanced = "1";
+
+      const menu = document.createElement("div");
+      menu.className = "duck-menu";
+      menu.style.display = "none";
+      document.body.appendChild(menu);
+
+      const build = () => {
+        menu.innerHTML = "";
+        [...sel.options].forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "duck-menu__item";
+          btn.textContent = opt.textContent;
+          if (opt.selected) btn.setAttribute("aria-selected", "true");
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            sel.selectedIndex = idx;
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
+            close();
+          });
+          menu.appendChild(btn);
+        });
+      };
+
+      const position = () => {
+        const r = sel.getBoundingClientRect();
+        menu.style.position = "fixed";
+        menu.style.left = r.left + "px";
+        menu.style.top  = r.top + r.height + 6 + "px";
+        menu.style.minWidth = r.width + "px";
+      };
+
+      const open = () => {
+        build();
+        position();
+        menu.style.display = "block";
+        sel.setAttribute("aria-expanded", "true");
+        document.addEventListener("mousedown", onDocClick);
+        window.addEventListener("resize", onResize);
+        window.addEventListener("scroll", onResize, true);
+      };
+
+      const close = () => {
+        menu.style.display = "none";
+        sel.removeAttribute("aria-expanded");
+        document.removeEventListener("mousedown", onDocClick);
+        window.removeEventListener("resize", onResize);
+        window.removeEventListener("scroll", onResize, true);
+      };
+
+      const onDocClick = (e) => {
+        if (e.target === sel || menu.contains(e.target)) return;
+        close();
+      };
+      const onResize = () => { if (menu.style.display === "block") position(); };
+
+      const onMouseDown = (e) => {
+        e.preventDefault();
+        (menu.style.display === "block") ? close() : open();
+      };
+      const onKeyDown = (e) => {
+        if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); open(); }
+        if (e.key === "Escape") close();
+      };
+
+      sel.addEventListener("mousedown", onMouseDown);
+      sel.addEventListener("keydown", onKeyDown);
+      sel.addEventListener("change", build);
+
+      return () => {
+        sel.removeEventListener("mousedown", onMouseDown);
+        sel.removeEventListener("keydown", onKeyDown);
+        sel.removeEventListener("change", build);
+        document.removeEventListener("mousedown", onDocClick);
+        window.removeEventListener("resize", onResize);
+        window.removeEventListener("scroll", onResize, true);
+        menu.remove();
+        delete sel.dataset.enhanced;
+      };
+    });
+
+    return () => disposers.forEach((fn) => fn());
+  }, []);
+
+  // Обробники сорту та ліміту
+  const onSort = (e) => {
+    const v = e.target.value;
+    dispatch(setParams({ sort: v, page: 1, owner: user?.id }));
+    dispatch(fetchPosts());
+  };
+  const onLimit = (e) => {
+    const v = Number(e.target.value);
+    dispatch(setParams({ limit: v, page: 1, owner: user?.id }));
+    dispatch(fetchPosts());
+  };
 
   const version =
     user?.avatarVersion ??
@@ -104,6 +213,23 @@ export default function ProfilePage() {
             </button>
           </div>
         </header>
+        <div className="duck-toolbar" aria-label="Profile posts controls">
+          <div className="duck-filters">
+            <label className="duck-field duck-field--inline">
+              <span className="duck-label">Sort</span>
+              <select
+                className="duck-input duck-select duck-select--enhanced"
+                value={sort || "date_desc"}
+                onChange={onSort}
+                aria-label="Sort my posts"
+              >
+                {SORTS.map((s) => (
+                  <option key={s.value} value={s.value}>{s.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
 
         <section className="duck-profilePosts" aria-label="User posts">
           <div className="duck-sectionHead">

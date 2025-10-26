@@ -385,7 +385,7 @@ export default function PostDetails({ id }) {
           title={isLikedByMe ? 'Remove like' : 'Like'}
           className={`duck-react duck-react--like ${isLikedByMe ? 'is-on' : ''}`}
         >
-          👍 <span className="duck-react__count">{Number.isFinite(likeCount) ? likeCount : 0}</span>
+           <img src="/assets/icons/like.svg" alt="" width="16" height="16" className="icon" /> <span className="duck-react__count">{Number.isFinite(likeCount) ? likeCount : 0}</span>
         </button>
 
         <button
@@ -393,7 +393,7 @@ export default function PostDetails({ id }) {
           title={isDislikedByMe ? 'Remove dislike' : 'Dislike'}
           className={`duck-react duck-react--dislike ${isDislikedByMe ? 'is-on' : ''}`}
         >
-          👎 <span className="duck-react__count">{Number.isFinite(dislikeCount) ? dislikeCount : 0}</span>
+           <img src="/assets/icons/dislike.svg" alt="" width="16" height="16" className="icon" /> <span className="duck-react__count">{Number.isFinite(dislikeCount) ? dislikeCount : 0}</span>
         </button>
       </div>
 
@@ -469,9 +469,9 @@ export default function PostDetails({ id }) {
                   return d && !Number.isNaN(d.getTime()) ? d.getTime() : 0;
                 };
 
-                const dl = likes(b) - likes(a);   // 1) лайки: DESC
+                const dl = likes(b) - likes(a);   
                 if (dl !== 0) return dl;
-                return time(b) - time(a);         // 2) тай-брейк: новіші вище
+                return time(b) - time(a);        
               })
               .map(n => (
                 <Comment

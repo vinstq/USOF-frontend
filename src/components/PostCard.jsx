@@ -158,8 +158,7 @@ export default function PostCard({ post }) {
     const yyyy = d.getFullYear();
     const hh = String(d.getHours()).padStart(2, '0');
     const mi = String(d.getMinutes()).padStart(2, '0');
-    const ss = String(d.getSeconds()).padStart(2, '0');
-    return `${dd}.${mm}.${yyyy}, ${hh}:${mi}:${ss}`;
+    return `${dd}.${mm}.${yyyy}, ${hh}:${mi}`;
   }, [createdIso]);
 
   const likeCount = React.useMemo(() => {
@@ -263,8 +262,8 @@ export default function PostCard({ post }) {
 
         <div className="post-badges">
           <span className="badge badge--category" title="Category"> {categoryName || 'Uncategorized'}</span>
-          <span className="badge" title="Likes">👍 {likeCount}</span>
-          <span className="badge" title="Comments">💬 {commentCount}</span>
+          <span className="badge" title="Likes"> <img src="/assets/icons/like.svg" alt="" width="16" height="16" className="icon" /> {likeCount}</span>
+          <span className="badge" title="Comments"><img src="/assets/icons/comment.svg" alt="" width="16" height="16" className="icon" /> {commentCount}</span>
         </div>
       </div>
 

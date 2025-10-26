@@ -1,4 +1,3 @@
-// src/pages/AdminUsersPage.jsx
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUsers, createUser, deleteUserById } from "../store/adminUsers";
@@ -16,7 +15,6 @@ export default function AdminUsersPage() {
   const { items = [], loading, error, total, page: storePage } = useSelector((s) => s.adminUsers);
   const me = useSelector((s) => s.auth?.user);
 
-  // локальна пагінація (на боці бекенда — через thunk)
   const PAGE_SIZE = 15;
   const [page, setPage] = React.useState(storePage || 1);
 
@@ -29,7 +27,6 @@ export default function AdminUsersPage() {
     if (page > totalPages) setPage(totalPages);
   }, [total, page]);
 
-  // ================== СТАН МОДАЛКИ РЕДАГУВАННЯ ==================
   const [editOpen, setEditOpen] = React.useState(false);
   const [editSaving, setEditSaving] = React.useState(false);
   const [editErr, setEditErr] = React.useState(null);
@@ -72,7 +69,6 @@ export default function AdminUsersPage() {
     setEditErr(null);
     setEditSaving(true);
     try {
-      // мінімальне очищення/приведення
       const body = {
         login: (editForm.login || "").trim(),
         full_name: (editForm.full_name || "").trim(),
@@ -92,7 +88,6 @@ export default function AdminUsersPage() {
       });
 
       setEditOpen(false);
-      // оновлюємо поточну сторінку
       dispatch(fetchUsers({ page, limit: PAGE_SIZE }));
     } catch (err) {
       setEditErr(toMsg(err?.response?.data?.message || err?.response?.data || err));
@@ -100,7 +95,6 @@ export default function AdminUsersPage() {
       setEditSaving(false);
     }
   };
-  // ===============================================================
 
   const [form, setForm] = React.useState({
     login: "",
@@ -327,7 +321,6 @@ export default function AdminUsersPage() {
                     </div>
                     <div className="duck-table__cell" role="cell">⭐ {rating}</div>
                     <div className="duck-table__cell duck-adminUsers__actions" role="cell">
-                      {/* NEW: Edit */}
                       <button
                         className="duck-btn"
                         onClick={() => openEdit(u)}
@@ -337,7 +330,6 @@ export default function AdminUsersPage() {
                         Edit
                       </button>
 
-                      {/* Delete */}
                       <button
                         className="duck-btn duck-btn--danger"
                         onClick={() => doDelete(id)}
@@ -377,7 +369,6 @@ export default function AdminUsersPage() {
         )}
       </div>
 
-      {/* =================== МОДАЛКА РЕДАГУВАННЯ =================== */}
       {editOpen && (
         <div
           role="dialog"
@@ -462,7 +453,6 @@ export default function AdminUsersPage() {
           </div>
         </div>
       )}
-      {/* ========================================================== */}
     </section>
   );
 }

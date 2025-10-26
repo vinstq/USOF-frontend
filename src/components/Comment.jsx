@@ -276,7 +276,7 @@ export default function Comment({
           disabled={isInactive}
           aria-disabled={isInactive}
         >
-          <span role="img" aria-label="like">👍</span>
+          <span role="img" aria-label="like"> <img src="/assets/icons/like.svg" alt="" width="16" height="16" className="icon" /></span>
           <span className="duck-chip__num">{likesDisplay}</span>
         </button>
 
@@ -287,7 +287,7 @@ export default function Comment({
           disabled={isInactive}
           aria-disabled={isInactive}
         >
-          <span role="img" aria-label="dislike">👎</span>
+          <span role="img" aria-label="dislike"> <img src="/assets/icons/dislike.svg" alt="" width="16" height="16" className="icon" /></span>
           <span className="duck-chip__num">{dislikesDisplay}</span>
         </button>
 

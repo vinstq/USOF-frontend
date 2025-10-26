@@ -6,6 +6,29 @@
   place-items: center;
 }
 
+.duck-menu--inModal{
+  z-index: 1400;                   
+}
+
+.duck-menu__item{
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink, #0f3b2f);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.duck-menu__item:hover,
+.duck-menu__item:focus{
+  outline: 0;
+  background: #f3fbf7;
+}
+
 .duck-modal__backdrop {
   position: fixed;
   inset: 0;
@@ -20,9 +43,12 @@
   width: min(92vw, 720px);
 }
 .duck-home {
-  display: grid;
-  gap: 16px;
-  padding: 16px;
+      width: min(var(--container-w), 100%);
+    margin-inline: auto;
+    padding: 32px;
+    display: grid
+;
+    gap: 24px;
 }
 
 .duck-toolbar {
@@ -83,11 +109,6 @@
 .duck-modal__dialog {
   position: relative;
   width: min(92vw, 560px);
-}
-.duck-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.35);
 }
 
 @media (max-width: 980px) {
@@ -160,13 +181,6 @@
   -webkit-overflow-scrolling: touch; 
 }
 
-.duck-menu__item{
-  display:block; width:100%; text-align:left;
-  background:transparent; border:0; cursor:pointer;
-  padding:10px 12px; border-radius:10px;
-  font-weight:600; color:var(--ink);
-}
-.duck-menu__item:hover,
 .duck-menu__item[aria-selected="true"]{
   background: color-mix(in oklab, var(--brand-100) 60%, white 40%);
   box-shadow: inset 0 0 0 1px var(--brand-300);

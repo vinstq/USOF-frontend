@@ -61,7 +61,7 @@ const uiToIso = (ui) => {
   const yyyy = 2000 + Number(yy);     
   const d = new Date(yyyy, Number(mm) - 1, Number(dd));
   if (d.getFullYear() !== yyyy || d.getMonth() !== Number(mm) - 1 || d.getDate() !== Number(dd)) return undefined;
-  return `${yyyy}-${mm}-${dd}`;        // ISO
+  return `${yyyy}-${mm}-${dd}`;        
 };
 
 const [dateFromUi, setDateFromUi] = React.useState(isoToUi(date_from));
@@ -88,14 +88,15 @@ React.useEffect(() => { setDateToUi(isoToUi(date_to)); }, [date_to]);
   };
 
 React.useEffect(() => {
-  const selects = Array.from(document.querySelectorAll('select.duck-select--enhanced'));
+  const enhanced = new WeakSet();
 
-  const disposers = selects.map((sel) => {
-    if (sel.dataset.enhanced === '1') return () => {};
-    sel.dataset.enhanced = '1';
+  const enhanceOne = (sel) => {
+    if (!sel || enhanced.has(sel)) return;
+    enhanced.add(sel);
 
     const menu = document.createElement('div');
-    menu.className = 'duck-menu';
+    const isInModal = !!sel.closest('.duck-modal');
+    menu.className = 'duck-menu' + (isInModal ? ' duck-menu--inModal' : '');
     menu.style.display = 'none';
     document.body.appendChild(menu);
 
@@ -117,23 +118,47 @@ React.useEffect(() => {
       });
     };
 
-    const position = () => {
-      const r = sel.getBoundingClientRect();
-      menu.style.position = 'fixed';
-      menu.style.left = r.left + 'px';
-      menu.style.top  = (r.top + r.height + 6) + 'px';
-      menu.style.minWidth = r.width + 'px';
-    };
+const position = () => {
+  const r = sel.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
 
-    const open = () => {
-      build();
-      position();
-      menu.style.display = 'block';
-      sel.setAttribute('aria-expanded', 'true');
-      document.addEventListener('mousedown', onDocClick);
-      window.addEventListener('resize', onResize);
-      window.addEventListener('scroll', onResize, true);
-    };
+  const gutter = 8;            
+  const below = vh - (r.top + r.height);
+  const above = r.top;                   
+
+  const desired = 280; 
+  const openUp = below < 200 && above > below; 
+
+  menu.classList.toggle('is-up', openUp);
+
+  const left = Math.min(Math.max(gutter, r.left), Math.max(gutter, vw - r.width - gutter));
+  menu.style.position = 'fixed';
+  menu.style.left = left + 'px';
+  menu.style.minWidth = r.width + 'px';
+  menu.style.maxWidth = Math.max(r.width, 220) + 'px';
+
+  if (openUp) {
+    const maxH = Math.max(160, Math.min(desired, above - gutter));
+    menu.style.maxHeight = maxH + 'px';
+    menu.style.top = Math.max(gutter, r.top - maxH - 6) + 'px';
+  } else {
+    const maxH = Math.max(160, Math.min(desired, below - gutter));
+    menu.style.maxHeight = maxH + 'px';
+    menu.style.top = (r.top + r.height + 6) + 'px';
+  }
+};
+
+const open = () => {
+  build();
+  position();                         
+  menu.style.display = 'block';
+  sel.setAttribute('aria-expanded', 'true');
+  document.addEventListener('mousedown', onDocClick);
+  window.addEventListener('resize', onResize);
+  window.addEventListener('scroll', onResize, true);
+};
+
 
     const close = () => {
       menu.style.display = 'none';
@@ -162,7 +187,7 @@ React.useEffect(() => {
     sel.addEventListener('keydown', onKeyDown);
     sel.addEventListener('change', build);
 
-    return () => {
+    const dispose = () => {
       sel.removeEventListener('mousedown', onMouseDown);
       sel.removeEventListener('keydown', onKeyDown);
       sel.removeEventListener('change', build);
@@ -170,14 +195,35 @@ React.useEffect(() => {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onResize, true);
       menu.remove();
-      delete sel.dataset.enhanced;
     };
+
+    sel._duckEnhanceDispose = dispose;
+  };
+
+  document.querySelectorAll('select.duck-select--enhanced').forEach(enhanceOne);
+
+  const mo = new MutationObserver((muts) => {
+    for (const m of muts) {
+      m.addedNodes?.forEach((node) => {
+        if (node.nodeType !== 1) return;
+        if (node.matches?.('select.duck-select--enhanced')) enhanceOne(node);
+        node.querySelectorAll?.('select.duck-select--enhanced').forEach(enhanceOne);
+      });
+      m.removedNodes?.forEach((node) => {
+        if (node.nodeType !== 1) return;
+        const kill = (sel) => sel._duckEnhanceDispose?.();
+        if (node.matches?.('select.duck-select--enhanced')) kill(node);
+        node.querySelectorAll?.('select.duck-select--enhanced').forEach(kill);
+      });
+    }
   });
+  mo.observe(document.body, { childList: true, subtree: true });
 
-  return () => disposers.forEach((fn) => fn());
+  return () => {
+    mo.disconnect();
+    document.querySelectorAll('select.duck-select--enhanced').forEach((sel) => sel._duckEnhanceDispose?.());
+  };
 }, []);
-
-
   const onSort = (e) => { const v = e.target.value; dispatch(setParams({ sort: v, page: 1 })); syncUrl({ sort: v, page: 1 }); };
   const onCategory = (e) => { const v = e.target.value; dispatch(setParams({ category: v, page: 1 })); syncUrl({ category: v !== 'all' ? v : undefined, page: 1 }); };
   const onLimit = (e) => { const v = Number(e.target.value); dispatch(setParams({ limit: v, page: 1 })); syncUrl({ limit: v, page: 1 }); };
